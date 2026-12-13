@@ -1,2 +1,2 @@
-# Hackton-f-ton
+# Hackton-foton
 Projeto para o hackaton fóton
