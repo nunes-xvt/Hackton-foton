@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoramento solar · Day Zero SolarShield</title>
+<meta name="description" content="Índice Kp, escala G, vento solar, raios X e previsão geomagnética a partir de dados oficiais da NOAA, com horário da última atualização.">
+<meta name="theme-color" content="#08090B">
+<meta property="og:title" content="Monitoramento solar · Day Zero SolarShield">
+<meta property="og:description" content="Índice Kp, escala G, vento solar, raios X e previsão geomagnética a partir de dados oficiais da NOAA, com horário da última atualização.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/main.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Day Zero SolarShield, página inicial">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="12.5" fill="none" stroke="#F5F5F5" stroke-opacity=".35"/><circle cx="14" cy="14" r="5" fill="#FF7800"/><path d="M14 1.5v4M14 22.5v4M1.5 14h4M22.5 14h4" stroke="#F5F5F5" stroke-opacity=".6" stroke-width="1.2"/></svg>
+      <span class="brand-name">DAY ZERO<small>SolarShield · Escudo Solar</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Principal"><ul class="nav-list"><li><a href="index.html">Início</a></li><li><a href="monitoramento.html" aria-current="page">Monitoramento</a></li><li><a href="simulador.html">Simulador</a></li><li><a href="mapa-de-riscos.html">Mapa de riscos</a></li><li><a href="preparacao.html">Preparação</a></li><li><a href="ciencia.html">Ciência</a></li><li><a href="sobre.html">Sobre o projeto</a></li></ul></nav>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1">
+
+<div class="page-head"><div class="wrap">
+  <p class="eyebrow"><b>01</b> Observatório</p>
+  <h1>Monitoramento solar</h1>
+  <p class="lede">Dados oficiais do NOAA Space Weather Prediction Center e imagens do satélite SDO, da NASA, consultados diretamente no seu navegador. Quando uma fonte não responde, o painel informa e não exibe nenhum valor.</p>
+  <div class="tags"><span class="tag tag--real">Dado real</span><span class="tag tag--derived">Derivado</span></div>
+</div></div>
+<section class="section"><div class="wrap">
+  <noscript><p class="state state--error"><strong>JavaScript desativado.</strong>Esta página busca dados e desenha gráficos no navegador. Ative o JavaScript para vê-los.</p></noscript>
+  <div class="section-head">
+    <p class="note" id="cycle">Atualização automática a cada 5 minutos.</p>
+    <button class="btn btn--small" id="refresh" type="button">Atualizar agora</button>
+  </div>
+  <div class="monitor-grid">
+
+    <article class="panel span-4" id="p-kp" aria-labelledby="t-kp">
+      <div class="panel-head"><h2 class="panel-title" id="t-kp">Índice Kp</h2><span class="tag tag--real">Dado real</span></div>
+      <div class="panel-body">
+        <div data-body><p class="state">Carregando…</p></div>
+      </div>
+    </article>
+    <article class="panel span-8" id="p-kp-chart" aria-labelledby="t-kpc">
+      <div class="panel-head"><h2 class="panel-title" id="t-kpc">Kp · 7 dias e previsão de 72 h</h2><span class="tag tag--real">Dado real</span></div>
+      <div class="panel-body"><div data-body><p class="state">Carregando…</p></div></div>
+    </article>
+
+    <article class="panel span-4" id="p-wind" aria-labelledby="t-wind">
+      <div class="panel-head"><h2 class="panel-title" id="t-wind">Vento solar</h2><span class="tag tag--real">Dado real</span></div>
+      <div class="panel-body"><div data-body><p class="state">Carregando…</p></div></div>
+    </article>
+    <article class="panel span-8" id="p-wind-chart" aria-labelledby="t-windc">
+      <div class="panel-head"><h2 class="panel-title" id="t-windc">Velocidade do vento solar · 24 h</h2><span class="tag tag--real">Dado real</span></div>
+      <div class="panel-body"><div data-body><p class="state">Carregando…</p></div></div>
+    </article>
+
+    <article class="panel span-4" id="p-xray" aria-labelledby="t-xray">
+      <div class="panel-head"><h2 class="panel-title" id="t-xray">Atividade solar recente</h2><span class="tag tag--real">Dado real</span></div>
+      <div class="panel-body"><div data-body><p class="state">Carregando…</p></div></div>
+    </article>
+    <article class="panel span-8" id="p-xray-chart" aria-labelledby="t-xrayc">
+      <div class="panel-head"><h2 class="panel-title" id="t-xrayc">Fluxo de raios X · 24 h</h2><span class="tag tag--real">Dado real</span></div>
+      <div class="panel-body"><div data-body><p class="state">Carregando…</p></div></div>
+    </article>
+
+    <article class="panel span-5" aria-labelledby="t-sdo">
+      <div class="panel-head"><h2 class="panel-title" id="t-sdo">Imagem do Sol · SDO/NASA</h2>
+        <div class="tabs" role="group" aria-label="Comprimento de onda"><button type="button" data-ch="0304" aria-pressed="true">304 Å</button><button type="button" data-ch="0193" aria-pressed="false">193 Å</button><button type="button" data-ch="0171" aria-pressed="false">171 Å</button></div></div>
+      <div class="panel-body">
+        <div class="sdo-box"><img id="sdo-img" width="1024" height="1024" decoding="async" loading="lazy" alt="" src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0304.jpg"><div class="fallback" id="sdo-fallback" hidden><p>Imagem indisponível no momento.<br><a href="https://sdo.gsfc.nasa.gov/data/" rel="noopener noreferrer" target="_blank">Abrir a galeria do SDO</a></p></div></div>
+        <p class="note" id="sdo-note" style="margin-top:12px"></p>
+      </div>
+      <div class="panel-foot">Crédito: <a href="https://sdo.gsfc.nasa.gov/gallery/copyright/" rel="noopener noreferrer" target="_blank">NASA/SDO e equipes AIA, EVE e HMI</a>. As cores são falsas: representam luz ultravioleta invisível ao olho humano.</div>
+    </article>
+    <article class="panel span-7" aria-labelledby="t-read">
+      <div class="panel-head"><h2 class="panel-title" id="t-read">Como ler os indicadores</h2></div>
+      <div class="panel-body prose" style="max-width:none">
+        <p><strong>Kp</strong> resume, de 0 a 9, a perturbação do campo magnético da Terra em escala global, a cada três horas. A NOAA associa Kp 5 a G1, Kp 6 a G2, Kp 7 a G3, Kp 8 a G4 e Kp 9 a G5. Valores marcados como <em>estimado</em> ainda podem mudar.</p>
+        <p><strong>Vento solar</strong> é o fluxo de partículas que o Sol emite. Velocidades altas e um campo magnético interplanetário orientado para o sul favorecem tempestades; este painel mostra apenas a velocidade e a densidade.</p>
+        <p><strong>Raios X</strong> medidos pelos satélites GOES classificam erupções solares (A, B, C, M, X). Erupções fortes podem afetar rádio de alta frequência, mas não são, sozinhas, sinal de apagão elétrico.</p>
+        <p class="note">O índice global não prevê efeitos em uma cidade específica.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Day Zero · SolarShield</h2>
+        <p>Projeto educacional criado para um hackathon sobre apagão solar. Combina dados oficiais de clima espacial com um simulador de cenários hipotéticos. <strong>Não é um sistema de alerta e não substitui as orientações de órgãos oficiais.</strong></p>
+      </div>
+      <div>
+        <h2>Páginas</h2>
+        <ul><li><a href="monitoramento.html">Monitoramento</a></li><li><a href="simulador.html">Simulador</a></li><li><a href="mapa-de-riscos.html">Mapa de riscos</a></li><li><a href="preparacao.html">Preparação</a></li><li><a href="ciencia.html">Ciência</a></li><li><a href="sobre.html">Sobre o projeto</a></li></ul>
+      </div>
+      <div>
+        <h2>Fontes</h2>
+        <ul><li><a href="https://www.spaceweather.gov/" rel="noopener noreferrer" target="_blank">NOAA SWPC</a></li><li><a href="https://sdo.gsfc.nasa.gov/" rel="noopener noreferrer" target="_blank">NASA / SDO</a></li><li><a href="https://www2.inpe.br/climaespacial/portal/" rel="noopener noreferrer" target="_blank">INPE / EMBRACE</a></li><li><a href="ciencia.html#referencias">Todas as referências</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-legal"><span>Código aberto sob licença MIT · <a href="https://github.com/nunes-xvt/Hackton-foton" rel="noopener noreferrer" target="_blank">github.com/nunes-xvt/Hackton-foton</a></span><span>Horários exibidos em Brasília (UTC−3)</span></div>
+  </div>
+</footer>
+<script type="module" src="js/common.js"></script>
+<script type="module" src="js/monitor.js"></script>
+</body>
+</html>

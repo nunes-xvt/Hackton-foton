@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciência · Day Zero SolarShield</title>
+<meta name="description" content="Fontes dos dados, metodologia do simulador, limitações científicas e referências sobre tempestades solares.">
+<meta name="theme-color" content="#08090B">
+<meta property="og:title" content="Ciência · Day Zero SolarShield">
+<meta property="og:description" content="Fontes dos dados, metodologia do simulador, limitações científicas e referências sobre tempestades solares.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/main.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Day Zero SolarShield, página inicial">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="12.5" fill="none" stroke="#F5F5F5" stroke-opacity=".35"/><circle cx="14" cy="14" r="5" fill="#FF7800"/><path d="M14 1.5v4M14 22.5v4M1.5 14h4M22.5 14h4" stroke="#F5F5F5" stroke-opacity=".6" stroke-width="1.2"/></svg>
+      <span class="brand-name">DAY ZERO<small>SolarShield · Escudo Solar</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Principal"><ul class="nav-list"><li><a href="index.html">Início</a></li><li><a href="monitoramento.html">Monitoramento</a></li><li><a href="simulador.html">Simulador</a></li><li><a href="mapa-de-riscos.html">Mapa de riscos</a></li><li><a href="preparacao.html">Preparação</a></li><li><a href="ciencia.html" aria-current="page">Ciência</a></li><li><a href="sobre.html">Sobre o projeto</a></li></ul></nav>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1">
+
+<div class="page-head"><div class="wrap">
+  <p class="eyebrow"><b>05</b> Credibilidade</p>
+  <h1>Ciência e metodologia</h1>
+  <p class="lede">De onde vêm os dados, como o simulador calcula e o que ele não consegue dizer.</p>
+  
+</div></div>
+<section class="section"><div class="wrap">
+  <nav class="toc" aria-label="Nesta página"><a href="#fontes">Fontes</a><a href="#escala">Escala G</a><a href="#metodologia">Metodologia</a><a href="#limites">Limitações</a><a href="#caso-1989">Caso de 1989</a><a href="#referencias">Referências</a></nav>
+
+  <div class="prose">
+  <h2 id="fontes">Fontes dos dados</h2>
+  <p>Todos os dados reais são buscados pelo navegador do visitante, direto das fontes oficiais, sem servidor intermediário e sem chave de API. A página mostra o horário do dado e o da consulta.</p>
+  </div>
+  <div class="wide-table"><table>
+    <thead><tr><th scope="col">Dado</th><th scope="col">Fonte</th><th scope="col">Arquivo consultado</th><th scope="col">Tipo</th></tr></thead>
+    <tbody>
+      <tr><td>Kp observado e estimado; previsão de Kp</td><td>NOAA SWPC</td><td><code>noaa-planetary-k-index-forecast.json</code> e <code>noaa-planetary-k-index.json</code></td><td><span class="tag tag--real">Dado real</span></td></tr>
+      <tr><td>Velocidade e densidade do vento solar</td><td>NOAA SWPC</td><td><code>solar-wind/plasma-1-day.json</code> e <code>plasma-2-hour.json</code></td><td><span class="tag tag--real">Dado real</span></td></tr>
+      <tr><td>Fluxo de raios X (0,1–0,8 nm)</td><td>NOAA SWPC · satélites GOES</td><td><code>json/goes/primary/xrays-1-day.json</code></td><td><span class="tag tag--real">Dado real</span></td></tr>
+      <tr><td>Imagens do Sol</td><td>NASA · Solar Dynamics Observatory</td><td><code>assets/img/latest/latest_1024_*.jpg</code></td><td><span class="tag tag--real">Dado real</span></td></tr>
+      <tr><td>Escala G</td><td>Definição da NOAA aplicada ao Kp</td><td>Cálculo local</td><td><span class="tag tag--derived">Derivado</span></td></tr>
+      <tr><td>Classe de erupção (A a X)</td><td>Definição NOAA/GOES aplicada ao fluxo de raios X</td><td>Cálculo local</td><td><span class="tag tag--derived">Derivado</span></td></tr>
+      <tr><td>Latitude geomagnética das cidades</td><td>Dipolo centrado, polo ≈ 80,7° N, 72,7° O</td><td>Cálculo local</td><td><span class="tag tag--derived">Derivado</span></td></tr>
+      <tr><td>Índices do simulador</td><td>Hipóteses da equipe</td><td>Modelo local</td><td><span class="tag tag--sim">Simulação</span></td></tr>
+    </tbody></table></div>
+  <div class="prose">
+    <p>Os arquivos do SWPC mudam de formato de tempos em tempos. O site aceita os formatos antigo e atual e descarta qualquer registro inválido; se nada utilizável restar, o painel diz que o dado está indisponível.</p>
+
+    <h2 id="escala">Escala G de tempestades geomagnéticas</h2>
+    <p>A NOAA classifica tempestades geomagnéticas de G1 a G5 a partir do Kp. Este site aplica essa regra ao Kp publicado; o nível exibido é, portanto, derivado, e não um alerta emitido pela NOAA.</p>
+  </div>
+  <div class="wide-table"><table>
+    <thead><tr><th scope="col">Nível</th><th scope="col" class="num">Kp</th><th scope="col" class="num">Frequência média por ciclo solar (11 anos)</th></tr></thead>
+    <tbody>
+      <tr><td>G1 · Fraca</td><td class="num">5</td><td class="num">1.700 (cerca de 900 dias)</td></tr>
+      <tr><td>G2 · Moderada</td><td class="num">6</td><td class="num">600 (cerca de 360 dias)</td></tr>
+      <tr><td>G3 · Forte</td><td class="num">7</td><td class="num">200 (cerca de 130 dias)</td></tr>
+      <tr><td>G4 · Severa</td><td class="num">8 (incluindo 9−)</td><td class="num">100 (cerca de 60 dias)</td></tr>
+      <tr><td>G5 · Extrema</td><td class="num">9</td><td class="num">4 (cerca de 4 dias)</td></tr>
+    </tbody></table></div>
+
+  <div class="prose">
+    <h2 id="metodologia">Metodologia do simulador</h2>
+    <p>O simulador é um modelo didático em três etapas, aplicado a seis setores. Para cada setor <em>s</em>:</p>
+    <ol>
+      <li><strong>Perda inicial</strong> = mínimo entre 95 e (nível G × 12 × fator de preparação × peso do setor). O índice sem medidas é 100 menos a perda, arredondado.</li>
+      <li><strong>Mitigação</strong> = soma dos benefícios das medidas marcadas sobre o setor, conforme a matriz abaixo. Cada medida ajuda principalmente o seu setor e, em menor grau, setores que dependem dele.</li>
+      <li><strong>Índice com medidas</strong> = índice sem medidas + perda × mitigação, limitado a 100.</li>
+    </ol>
+    <p>O resultado é um índice de 0 a 100 para comparar cenários entre si. Ele não mede a fração de um serviço que continua funcionando.</p>
+  </div>
+  <div id="model-tables"><noscript><p class="state">As tabelas de parâmetros são geradas a partir do código do modelo; ative o JavaScript para vê-las.</p></noscript></div>
+
+  <div class="prose">
+    <h2 id="limites">Limitações científicas</h2>
+    <ul>
+      <li>Os coeficientes são <strong>hipóteses</strong> de demonstração. Não foram calibrados com dados de redes elétricas, de telecomunicações ou de serviços reais.</li>
+      <li>A cidade escolhida é um rótulo. O modelo não considera geologia do solo, comprimento e topologia das linhas, tipo de transformador, nem a configuração real da rede de qualquer município.</li>
+      <li>A latitude geomagnética é calculada com um dipolo centrado, aproximação simples do campo real. Serve para ordem de grandeza.</li>
+      <li>O Kp é um índice global, de três em três horas. Ele não descreve variações rápidas nem locais, que são as que mais importam para a rede elétrica.</li>
+      <li>A previsão de Kp exibida é a publicada pela NOAA e tem incerteza. A chegada de uma ejeção de massa coronal costuma ser prevista com erro de várias horas.</li>
+      <li>O simulador não usa o Kp observado como entrada. Ele não diz o que vai acontecer hoje.</li>
+      <li>Nada neste site é alerta operacional. Use fontes oficiais para decisões reais.</li>
+    </ul>
+
+    <h2 id="caso-1989">Caso de referência: Quebec, 1989</h2>
+    <p>Na madrugada de 13 de março de 1989, uma tempestade geomagnética provocou o colapso do sistema de transmissão da Hydro-Québec. A NOAA relata que, em cerca de 90 segundos e sem aviso, seis milhões de pessoas ficaram sem energia por nove horas, muitas delas por dias. A Hydro-Québec afirma que a rede está sobre um grande escudo de rocha que impede a corrente de fluir pelo solo, o que a torna mais vulnerável, e que suas linhas de transmissão são muito longas.</p>
+    <p>O caso mostra um efeito real e documentado, mas depende das condições locais de Quebec. Ele não permite concluir o que aconteceria em uma cidade brasileira.</p>
+
+    <h2 id="referencias">Referências</h2>
+  </div>
+  <ol class="refs prose">
+    <li>NOAA / NWS Space Weather Prediction Center. <em>NOAA Space Weather Scales</em>. <a href="https://www.spaceweather.gov/noaa-scales-explanation" rel="noopener noreferrer" target="_blank">spaceweather.gov/noaa-scales-explanation</a></li>
+    <li>NOAA SWPC. <em>Real-time Solar Wind</em>. <a href="https://www.spaceweather.gov/products/solar-wind" rel="noopener noreferrer" target="_blank">spaceweather.gov/products/solar-wind</a></li>
+    <li>NOAA SWPC. <em>Data Service</em> (arquivos JSON consultados por este site). <a href="https://services.swpc.noaa.gov/" rel="noopener noreferrer" target="_blank">services.swpc.noaa.gov</a></li>
+    <li>NOAA NESDIS. <em>When Solar Storms Attack: Space Weather and Our Infrastructure</em>. <a href="https://www.nesdis.noaa.gov/news/when-solar-storms-attack-space-weather-and-our-infrastructure" rel="noopener noreferrer" target="_blank">nesdis.noaa.gov</a></li>
+    <li>Hydro-Québec. <em>In March 1989, Québec experienced a blackout caused by a solar storm</em>. <a href="https://hydroquebec.com/learning/notions-de-base/tempete-mars-1989.html" rel="noopener noreferrer" target="_blank">hydroquebec.com</a></li>
+    <li>NASA. <em>Solar Dynamics Observatory</em>. <a href="https://sdo.gsfc.nasa.gov/" rel="noopener noreferrer" target="_blank">sdo.gsfc.nasa.gov</a>. Condições de uso das imagens: <a href="https://sdo.gsfc.nasa.gov/gallery/copyright/" rel="noopener noreferrer" target="_blank">SDO · Media Usage</a> e <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/" rel="noopener noreferrer" target="_blank">NASA Images and Media Usage Guidelines</a>.</li>
+    <li>INPE. <em>Programa EMBRACE — Estudo e Monitoramento Brasileiro de Clima Espacial</em>. <a href="https://www2.inpe.br/climaespacial/portal/" rel="noopener noreferrer" target="_blank">www2.inpe.br/climaespacial</a></li>
+    <li>Natural Earth. <em>Dados cartográficos em domínio público</em>, usados nos contornos do mapa, via pacote <code>world-atlas</code>. <a href="https://www.naturalearthdata.com/" rel="noopener noreferrer" target="_blank">naturalearthdata.com</a></li>
+  </ol>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Day Zero · SolarShield</h2>
+        <p>Projeto educacional criado para um hackathon sobre apagão solar. Combina dados oficiais de clima espacial com um simulador de cenários hipotéticos. <strong>Não é um sistema de alerta e não substitui as orientações de órgãos oficiais.</strong></p>
+      </div>
+      <div>
+        <h2>Páginas</h2>
+        <ul><li><a href="monitoramento.html">Monitoramento</a></li><li><a href="simulador.html">Simulador</a></li><li><a href="mapa-de-riscos.html">Mapa de riscos</a></li><li><a href="preparacao.html">Preparação</a></li><li><a href="ciencia.html">Ciência</a></li><li><a href="sobre.html">Sobre o projeto</a></li></ul>
+      </div>
+      <div>
+        <h2>Fontes</h2>
+        <ul><li><a href="https://www.spaceweather.gov/" rel="noopener noreferrer" target="_blank">NOAA SWPC</a></li><li><a href="https://sdo.gsfc.nasa.gov/" rel="noopener noreferrer" target="_blank">NASA / SDO</a></li><li><a href="https://www2.inpe.br/climaespacial/portal/" rel="noopener noreferrer" target="_blank">INPE / EMBRACE</a></li><li><a href="ciencia.html#referencias">Todas as referências</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-legal"><span>Código aberto sob licença MIT · <a href="https://github.com/nunes-xvt/Hackton-foton" rel="noopener noreferrer" target="_blank">github.com/nunes-xvt/Hackton-foton</a></span><span>Horários exibidos em Brasília (UTC−3)</span></div>
+  </div>
+</footer>
+<script type="module" src="js/common.js"></script>
+<script type="module" src="js/science.js"></script>
+</body>
+</html>

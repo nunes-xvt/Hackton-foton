@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de riscos · Day Zero SolarShield</title>
+<meta name="description" content="Latitude geomagnética calculada para cidades de referência e efeitos descritos pela NOAA para cada nível da escala G.">
+<meta name="theme-color" content="#08090B">
+<meta property="og:title" content="Mapa de riscos · Day Zero SolarShield">
+<meta property="og:description" content="Latitude geomagnética calculada para cidades de referência e efeitos descritos pela NOAA para cada nível da escala G.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/main.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Day Zero SolarShield, página inicial">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="12.5" fill="none" stroke="#F5F5F5" stroke-opacity=".35"/><circle cx="14" cy="14" r="5" fill="#FF7800"/><path d="M14 1.5v4M14 22.5v4M1.5 14h4M22.5 14h4" stroke="#F5F5F5" stroke-opacity=".6" stroke-width="1.2"/></svg>
+      <span class="brand-name">DAY ZERO<small>SolarShield · Escudo Solar</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Principal"><ul class="nav-list"><li><a href="index.html">Início</a></li><li><a href="monitoramento.html">Monitoramento</a></li><li><a href="simulador.html">Simulador</a></li><li><a href="mapa-de-riscos.html" aria-current="page">Mapa de riscos</a></li><li><a href="preparacao.html">Preparação</a></li><li><a href="ciencia.html">Ciência</a></li><li><a href="sobre.html">Sobre o projeto</a></li></ul></nav>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1">
+
+<div class="page-head"><div class="wrap">
+  <p class="eyebrow"><b>03</b> Exposição geomagnética</p>
+  <h1>Mapa de riscos</h1>
+  <p class="lede">Onde uma tempestade tende a ter mais efeito? A latitude geomagnética é um dos fatores conhecidos. O mapa a calcula para cada cidade e mostra, ao lado, o que a NOAA descreve para cada nível da escala G.</p>
+  <div class="tags"><span class="tag tag--derived">Derivado</span><span class="tag tag--real">Dado real</span></div>
+</div></div>
+<section class="section"><div class="wrap">
+  <noscript><p class="state state--error"><strong>JavaScript desativado.</strong>Esta página busca dados e desenha gráficos no navegador. Ative o JavaScript para vê-los.</p></noscript>
+  <div class="map-layout">
+    <div class="panel">
+      <div class="panel-head"><h2 class="panel-title">Américas · linhas de latitude geomagnética</h2><span class="tag tag--derived">Derivado</span></div>
+      <div class="map-box" id="map" aria-label="Mapa das Américas com linhas de latitude geomagnética e cidades de referência"></div>
+      <div class="panel-foot">Linhas tracejadas: latitude geomagnética aproximada (modelo de dipolo centrado, calculado no navegador). Contornos: Natural Earth, domínio público. Selecione uma cidade no mapa ou na tabela.</div>
+    </div>
+    <div style="display:grid;gap:16px">
+      <div class="panel">
+        <div class="panel-head"><h2 class="panel-title">Efeitos descritos pela NOAA</h2><span class="tag tag--real">Dado real</span></div>
+        <div class="panel-body"><div class="g-selector" role="group" aria-label="Nível da escala G" id="g-sel"></div></div>
+        <dl class="effects" id="effects" aria-live="polite"></dl>
+        <div class="panel-foot">Resumo traduzido da <a href="https://www.spaceweather.gov/noaa-scales-explanation" rel="noopener noreferrer" target="_blank">escala oficial da NOAA</a>. Os locais citados nas auroras são dos Estados Unidos.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2 class="panel-title">Cidades de referência</h2><span class="tag tag--derived">Derivado</span></div>
+        <div class="table-scroll" style="max-height:none;border:0"><table class="city-table" id="cities"><thead><tr><th scope="col">Cidade</th><th scope="col" class="num">Lat. geomagnética</th></tr></thead><tbody></tbody></table></div>
+        <div class="panel-foot" id="city-detail">Selecione uma cidade.</div>
+      </div>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:16px">
+    <strong>O que este mapa não faz.</strong>
+    <p>Não classifica o risco de nenhuma cidade. Isso exigiria dados de rede elétrica, geologia do solo e infraestrutura que este projeto não possui. A latitude geomagnética é apenas um fator: estar em latitude geomagnética mais baixa não significa ausência de risco, e a escala G é global.</p>
+  </div>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Day Zero · SolarShield</h2>
+        <p>Projeto educacional criado para um hackathon sobre apagão solar. Combina dados oficiais de clima espacial com um simulador de cenários hipotéticos. <strong>Não é um sistema de alerta e não substitui as orientações de órgãos oficiais.</strong></p>
+      </div>
+      <div>
+        <h2>Páginas</h2>
+        <ul><li><a href="monitoramento.html">Monitoramento</a></li><li><a href="simulador.html">Simulador</a></li><li><a href="mapa-de-riscos.html">Mapa de riscos</a></li><li><a href="preparacao.html">Preparação</a></li><li><a href="ciencia.html">Ciência</a></li><li><a href="sobre.html">Sobre o projeto</a></li></ul>
+      </div>
+      <div>
+        <h2>Fontes</h2>
+        <ul><li><a href="https://www.spaceweather.gov/" rel="noopener noreferrer" target="_blank">NOAA SWPC</a></li><li><a href="https://sdo.gsfc.nasa.gov/" rel="noopener noreferrer" target="_blank">NASA / SDO</a></li><li><a href="https://www2.inpe.br/climaespacial/portal/" rel="noopener noreferrer" target="_blank">INPE / EMBRACE</a></li><li><a href="ciencia.html#referencias">Todas as referências</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-legal"><span>Código aberto sob licença MIT · <a href="https://github.com/nunes-xvt/Hackton-foton" rel="noopener noreferrer" target="_blank">github.com/nunes-xvt/Hackton-foton</a></span><span>Horários exibidos em Brasília (UTC−3)</span></div>
+  </div>
+</footer>
+<script type="module" src="js/common.js"></script>
+<script type="module" src="js/map.js"></script>
+</body>
+</html>

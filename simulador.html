@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de apagão · Day Zero SolarShield</title>
+<meta name="description" content="Simule cenários educacionais de tempestade geomagnética e compare os efeitos em seis setores com e sem medidas preventivas.">
+<meta name="theme-color" content="#08090B">
+<meta property="og:title" content="Simulador de apagão · Day Zero SolarShield">
+<meta property="og:description" content="Simule cenários educacionais de tempestade geomagnética e compare os efeitos em seis setores com e sem medidas preventivas.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/main.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Day Zero SolarShield, página inicial">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="12.5" fill="none" stroke="#F5F5F5" stroke-opacity=".35"/><circle cx="14" cy="14" r="5" fill="#FF7800"/><path d="M14 1.5v4M14 22.5v4M1.5 14h4M22.5 14h4" stroke="#F5F5F5" stroke-opacity=".6" stroke-width="1.2"/></svg>
+      <span class="brand-name">DAY ZERO<small>SolarShield · Escudo Solar</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Principal"><ul class="nav-list"><li><a href="index.html">Início</a></li><li><a href="monitoramento.html">Monitoramento</a></li><li><a href="simulador.html" aria-current="page">Simulador</a></li><li><a href="mapa-de-riscos.html">Mapa de riscos</a></li><li><a href="preparacao.html">Preparação</a></li><li><a href="ciencia.html">Ciência</a></li><li><a href="sobre.html">Sobre o projeto</a></li></ul></nav>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1">
+
+<div class="page-head"><div class="wrap">
+  <p class="eyebrow"><b>02</b> Laboratório de resiliência</p>
+  <h1>Simulador de apagão</h1>
+  <p class="lede">Compare a mesma tempestade hipotética com e sem medidas preventivas. É um exercício de raciocínio com hipóteses declaradas, não uma previsão de danos.</p>
+  <div class="tags"><span class="tag tag--sim">Simulação</span></div>
+</div></div>
+<section class="section"><div class="wrap">
+  <noscript><p class="state state--error"><strong>JavaScript desativado.</strong>Esta página busca dados e desenha gráficos no navegador. Ative o JavaScript para vê-los.</p></noscript>
+  <div class="workbench">
+    <form class="panel controls" id="scenario" aria-label="Parâmetros do cenário" onsubmit="return false">
+      <div class="panel-head"><h2 class="panel-title">Cenário</h2><span class="tag tag--sim">Simulação</span></div>
+      <div class="field">
+        <label for="city">Cidade de referência</label>
+        <select id="city"></select>
+        <p class="note" id="city-note" style="margin-top:8px">A cidade é só um contexto: o modelo não usa dados locais.</p>
+      </div>
+      <div class="field">
+        <label for="severity">Intensidade da tempestade <output id="severity-out" for="severity">G4 · Severa</output></label>
+        <input id="severity" type="range" min="1" max="5" step="1" value="4" aria-describedby="severity-help">
+        <div class="range-ends" id="severity-help"><span>G1 · Fraca</span><span>G5 · Extrema</span></div>
+      </div>
+      <fieldset class="field">
+        <legend>Preparação da infraestrutura</legend>
+        <div class="segmented" role="radiogroup">
+          <label><input type="radio" name="prep" value="0"><span>Baixa</span></label>
+          <label><input type="radio" name="prep" value="1" checked><span>Média</span></label>
+          <label><input type="radio" name="prep" value="2"><span>Alta</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Medidas preventivas</legend>
+        <div class="checks" id="measures"></div>
+        <div class="check-actions"><button class="link-btn" type="button" id="all-on">Marcar todas</button><button class="link-btn" type="button" id="all-off">Desmarcar todas</button></div>
+      </fieldset>
+    </form>
+
+    <div class="panel" aria-live="polite" id="results">
+      <div class="panel-head"><h2 class="panel-title">Resultado simulado</h2><span class="tag tag--sim">Simulação</span></div>
+      <div class="panel-body" style="padding-bottom:0"><p class="context-line" id="context"></p></div>
+      <dl class="summary" style="margin-top:16px">
+        <div><dt>Índice médio sem medidas</dt><dd id="avg-before">—</dd></div>
+        <div><dt>Índice médio com medidas</dt><dd id="avg-after" class="is-hot">—</dd></div>
+        <div><dt>Ganho</dt><dd id="avg-gain">—<small>pontos</small></dd></div>
+      </dl>
+      <div class="legend"><span><i></i>Sem medidas</span><span><i class="after"></i>Com as medidas marcadas</span><span id="legend-saved" hidden><i class="mk"></i>Cenário salvo (com medidas)</span></div>
+      <div class="sector-rows" id="sectors"></div>
+      <div class="reading"><p id="reading"></p></div>
+      <div class="sim-actions no-print">
+        <button class="btn btn--small" type="button" id="save">Salvar para comparar</button>
+        <button class="btn btn--small" type="button" id="clear-saved" hidden>Limpar comparação</button>
+        <button class="btn btn--small" type="button" id="copy">Copiar link do cenário</button>
+        <span class="note" id="sim-status" role="status"></span>
+      </div>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:16px">
+    <strong>Cenário educacional baseado em hipóteses.</strong>
+    <p>Os índices vão de 0 a 100 e não são porcentagens de serviço disponível, probabilidades nem previsões de danos reais. Os coeficientes foram escolhidos para demonstração e não foram ajustados a dados reais. O Kp observado não alimenta a simulação. <a href="ciencia.html#metodologia">Ver metodologia e parâmetros</a>.</p>
+  </div>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Day Zero · SolarShield</h2>
+        <p>Projeto educacional criado para um hackathon sobre apagão solar. Combina dados oficiais de clima espacial com um simulador de cenários hipotéticos. <strong>Não é um sistema de alerta e não substitui as orientações de órgãos oficiais.</strong></p>
+      </div>
+      <div>
+        <h2>Páginas</h2>
+        <ul><li><a href="monitoramento.html">Monitoramento</a></li><li><a href="simulador.html">Simulador</a></li><li><a href="mapa-de-riscos.html">Mapa de riscos</a></li><li><a href="preparacao.html">Preparação</a></li><li><a href="ciencia.html">Ciência</a></li><li><a href="sobre.html">Sobre o projeto</a></li></ul>
+      </div>
+      <div>
+        <h2>Fontes</h2>
+        <ul><li><a href="https://www.spaceweather.gov/" rel="noopener noreferrer" target="_blank">NOAA SWPC</a></li><li><a href="https://sdo.gsfc.nasa.gov/" rel="noopener noreferrer" target="_blank">NASA / SDO</a></li><li><a href="https://www2.inpe.br/climaespacial/portal/" rel="noopener noreferrer" target="_blank">INPE / EMBRACE</a></li><li><a href="ciencia.html#referencias">Todas as referências</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-legal"><span>Código aberto sob licença MIT · <a href="https://github.com/nunes-xvt/Hackton-foton" rel="noopener noreferrer" target="_blank">github.com/nunes-xvt/Hackton-foton</a></span><span>Horários exibidos em Brasília (UTC−3)</span></div>
+  </div>
+</footer>
+<script type="module" src="js/common.js"></script>
+<script type="module" src="js/simulator.js"></script>
+</body>
+</html>
