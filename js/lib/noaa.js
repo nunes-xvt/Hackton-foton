@@ -6,8 +6,10 @@ export const SWPC = 'https://services.swpc.noaa.gov';
 export const ENDPOINTS = {
   kp: `${SWPC}/products/noaa-planetary-k-index.json`,
   kpForecast: `${SWPC}/products/noaa-planetary-k-index-forecast.json`,
-  windDay: `${SWPC}/products/solar-wind/plasma-1-day.json`,
-  windRecent: `${SWPC}/products/solar-wind/plasma-2-hour.json`,
+  // Os antigos products/solar-wind/plasma-*.json deixaram de existir (HTTP 404).
+  // O arquivo abaixo cobre cerca de 24 h, com um registro por minuto e por espaçonave.
+  windDay: `${SWPC}/json/rtsw/rtsw_wind_1m.json`,
+  windRecent: `${SWPC}/json/rtsw/rtsw_wind_1m.json`,
   xray: `${SWPC}/json/goes/primary/xrays-1-day.json`,
 };
 
@@ -78,16 +80,30 @@ export const latestKp = (series) => [...series].reverse().find((p) => p.status !
 
 // ---------- vento solar ----------
 
-/** @returns {{date: Date, speed: number, density: number|null}[]} */
+/**
+ * Velocidade em km/s e densidade em prótons/cm³. O arquivo rtsw_wind_1m.json traz leituras de
+ * várias espaçonaves (ex.: DSCOVR/SOLAR1, ACE, IMAP) misturadas; só a fonte marcada como
+ * `active` é usada, para não duplicar nem alternar horários entre instrumentos.
+ * @returns {{date: Date, speed: number, density: number|null}[]} em ordem cronológica
+ */
 export function parseWind(data) {
-  return toRecords(data)
+  const records = toRecords(data);
+  const hasActive = records.some((r) => typeof r.active === 'boolean');
+  const seen = new Set();
+  return records
+    .filter((r) => !hasActive || r.active === true)
     .map((r) => {
       const date = parseTime(r.time_tag ?? r.TimeStamp);
       const speed = num(r.speed ?? r.proton_speed ?? r.WindSpeed);
       if (!date || speed === null || speed <= 0 || speed > 3000) return null;
-      return { date, speed, density: num(r.density ?? r.proton_density) };
+      const density = num(r.density ?? r.proton_density);
+      return { date, speed, density: density !== null && density >= 0 ? density : null };
     })
-    .filter(Boolean)
+    .filter((p) => {
+      if (!p || seen.has(+p.date)) return false;
+      seen.add(+p.date);
+      return true;
+    })
     .sort((a, b) => a.date - b.date);
 }
 

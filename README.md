@@ -30,10 +30,12 @@ Toda informação na interface carrega um selo:
 
 Fontes consultadas diretamente pelo navegador (sem servidor, sem chave de API):
 
-- `services.swpc.noaa.gov`: `noaa-planetary-k-index-forecast.json`, `noaa-planetary-k-index.json`, `solar-wind/plasma-1-day.json`, `solar-wind/plasma-2-hour.json`, `json/goes/primary/xrays-1-day.json`
+- `services.swpc.noaa.gov`: `noaa-planetary-k-index-forecast.json`, `noaa-planetary-k-index.json`, `json/rtsw/rtsw_wind_1m.json`, `json/goes/primary/xrays-1-day.json`
 - `sdo.gsfc.nasa.gov`: `assets/img/latest/latest_1024_{0304,0193,0171}.jpg` (crédito: NASA/SDO e equipes AIA, EVE e HMI)
 
-Os parsers aceitam o formato atual (lista de objetos) e o antigo (matriz com cabeçalho) e descartam registros inválidos. Detalhes e limitações em `ciencia.html`.
+Os parsers aceitam lista de objetos e matriz com cabeçalho e descartam registros inválidos.
+
+**Vento solar.** Os arquivos `products/solar-wind/plasma-*.json` deixaram de existir (HTTP 404). O painel usa `json/rtsw/rtsw_wind_1m.json`: um registro por minuto, horários em UTC sem sufixo de fuso, velocidade (`proton_speed`, km/s) e densidade (`proton_density`, prótons/cm³). O arquivo mistura leituras de várias espaçonaves (SOLAR1/DSCOVR, ACE, IMAP); só a marcada `active` é usada. O arquivo tem cerca de 3 MB; é a única fonte pública de vento solar em tempo real usada aqui. Detalhes e limitações em `ciencia.html`.
 
 ## Executar
 
@@ -52,7 +54,7 @@ Abra <http://localhost:8000>.
 npm test             # Node >= 18, sem dependências
 ```
 
-São 32 testes: interpretação dos dados da NOAA (formatos, valores inválidos, escala G, classes de raios X), invariantes do simulador (limites 0–100, medidas nunca pioram o índice, estado compartilhável por URL), cálculo da latitude geomagnética e verificações do site (menu e cabeçalho/rodapé idênticos nas 7 páginas, links e imports resolvem, sem emojis, sem degradês, sem scripts ou fontes de terceiros, paleta do briefing, selos de origem dos dados).
+São 36 testes: interpretação dos dados da NOAA (formatos, valores inválidos, escala G, classes de raios X), invariantes do simulador (limites 0–100, medidas nunca pioram o índice, estado compartilhável por URL), cálculo da latitude geomagnética e verificações do site (menu e cabeçalho/rodapé idênticos nas 7 páginas, links e imports resolvem, sem emojis, sem degradês, sem scripts ou fontes de terceiros, paleta do briefing, selos de origem dos dados, compatibilidade com GitHub Pages em subcaminho) e do vento solar (fonte `rtsw_wind_1m.json`, filtro da espaçonave ativa, sem duplicar horários).
 
 ## Publicar no GitHub Pages
 
@@ -80,12 +82,24 @@ legacy/                   protótipo anterior, preservado
 
 Paleta: fundo `#08090B`, superfícies `#111317`, bordas `#25282E`, texto `#F5F5F5`, texto secundário `#9CA3AF` e laranja solar `#FF7800`, usado só para ação principal, valores em alerta e o cenário com medidas. Sem degradês, sem emojis, cantos de 2 px, tipografia do sistema (sem download de fontes) e movimento mínimo, desativado com `prefers-reduced-motion`. Acessibilidade: link para pular ao conteúdo, foco visível, `aria-current`, gráficos com resumo textual, navegação por setas e tabela de dados equivalente.
 
+## Verificações de acessibilidade
+
+Auditoria de 13/12/2026, nas sete páginas, em desktop:
+
+- Contraste de todo texto visível medido por script (WCAG AA, 4,5:1; 3:1 para texto grande): 0 falhas.
+- Estrutura: `lang="pt-BR"`, um `h1` por página, sem saltos de nível, marcos `header`/`nav`/`main`/`footer`, link "Ir para o conteúdo", campos com rótulo, imagens com texto alternativo, nenhum `tabindex` positivo, nenhum `id` duplicado.
+- Teclado: o link de salto recebe o primeiro foco e o foco é visível; gráficos têm `tabindex` e setas/Home/End; os pontos do mapa respondem a Enter e Espaço; Esc fecha o menu móvel; `prefers-reduced-motion` respeitado.
+- Leitores de tela: estados de erro com `role="alert"`, resultados com `aria-live`; gráficos com rótulo e tabela de dados alternativa.
+
+**Não coberto:** teste manual com leitor de tela real (VoiceOver, NVDA), contraste de elementos gráficos (linhas dos gráficos, mapa) e teste em dispositivos físicos.
+
 ## Protótipo anterior
 
 O protótipo de página única que estava na `main` foi movido para [`legacy/`](legacy/), sem alterações, e continua acessível em `legacy/index.html`. Suas funções (Kp, simulador, guia) foram reimplementadas e ampliadas nas novas páginas.
 
 ## Limitações conhecidas
 
+- O arquivo de vento solar é grande (cerca de 3 MB); em conexões lentas o painel pode demorar.
 - A imagem do Sol é carregada da NASA; se estiver indisponível, aparece um aviso no lugar.
 - O NASA DONKI (eventos de clima espacial) não foi incluído, para evitar serviço adicional com limite de requisições.
 - Os coeficientes do simulador são hipóteses de demonstração; a página *Ciência* os exibe e discute.

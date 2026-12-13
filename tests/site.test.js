@@ -111,3 +111,14 @@ test('dados do mapa válidos', () => {
   const geo = JSON.parse(read('data/americas.json'));
   assert.ok(geo.width > 0 && geo.height > 0 && geo.path.startsWith('M'));
 });
+
+test('compatível com GitHub Pages em subcaminho: .nojekyll e nenhum caminho local absoluto', () => {
+  assert.ok(fs.existsSync(path.join(root, '.nojekyll')));
+  const files = [...PAGES, ...fs.readdirSync(path.join(root, 'js'), { recursive: true }).filter((f) => f.endsWith('.js')).map((f) => 'js/' + f), 'css/main.css'];
+  for (const f of files) {
+    const text = read(f);
+    assert.doesNotMatch(text, /(?:href|src)=["']\/(?!\/)/, `${f}: href/src absoluto`);
+    assert.doesNotMatch(text, /(?:fetch\(|from |import\()\s*["'`]\/(?!\/)/, `${f}: fetch/import absoluto`);
+    assert.doesNotMatch(text, /url\(\s*["']?\/(?!\/)/, `${f}: url() absoluto`);
+  }
+});

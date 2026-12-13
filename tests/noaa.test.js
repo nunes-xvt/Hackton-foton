@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseKp, parseWind, parseXray, parseTime, toRecords, kpToG, gLabel, classifyXray, downsample, latestKp, isStale } from '../js/lib/noaa.js';
+import { ENDPOINTS, parseKp, parseWind, parseXray, parseTime, toRecords, kpToG, gLabel, classifyXray, downsample, latestKp, isStale } from '../js/lib/noaa.js';
 
 // Amostras no formato real publicado pelo SWPC (conferido em 13/12/2026).
 const KP_OBJ = [
@@ -60,6 +60,35 @@ test('parseWind: formato de objetos e de matriz, descartando nulos e absurdos', 
   assert.equal(obj[0].density, 3.1);
   const arr = parseWind([['time_tag', 'density', 'speed', 'temperature'], ['2026-12-13 10:00:00.000', '2.0', '380', '70000']]);
   assert.equal(arr[0].speed, 380);
+});
+
+// Amostra no formato real de json/rtsw/rtsw_wind_1m.json (mais recente primeiro, várias espaçonaves).
+const RTSW = [
+  { time_tag: '2026-12-13T14:52:00', active: false, source: 'ACE', proton_speed: 332.12, proton_density: 1.89 },
+  { time_tag: '2026-12-13T14:51:00', active: true, source: 'SOLAR1', proton_speed: 332.6, proton_density: 1.0 },
+  { time_tag: '2026-12-13T14:50:00', active: true, source: 'SOLAR1', proton_speed: 331.0, proton_density: 0.9 },
+  { time_tag: '2026-12-13T14:49:00', active: true, source: 'SOLAR1', proton_speed: null, proton_density: null },
+  { time_tag: '2026-12-13T14:48:00', active: false, source: 'IMAP', proton_speed: 410, proton_density: 2 },
+  { time_tag: '2026-12-13T14:50:00', active: true, source: 'SOLAR1', proton_speed: 331.0, proton_density: 0.9 },
+];
+
+test('parseWind (rtsw_wind_1m): usa só a espaçonave ativa, em UTC, sem duplicar horários', () => {
+  const out = parseWind(RTSW);
+  assert.deepEqual(out.map((p) => p.speed), [331.0, 332.6]);
+  assert.deepEqual(out.map((p) => p.density), [0.9, 1.0]);
+  assert.equal(out[1].date.toISOString(), '2026-12-13T14:51:00.000Z');
+  assert.ok(out[0].date < out[1].date);
+});
+
+test('parseWind: densidade ausente ou negativa vira null, sem inventar valor', () => {
+  const out = parseWind([{ time_tag: '2026-12-13T10:00:00', active: true, proton_speed: 400, proton_density: -9999 }, { time_tag: '2026-12-13T10:01:00', active: true, proton_speed: 400, proton_density: null }]);
+  assert.deepEqual(out.map((p) => p.density), [null, null]);
+});
+
+test('endereços de vento solar usam a fonte rtsw vigente, não os arquivos plasma-*.json removidos', () => {
+  for (const url of [ENDPOINTS.windDay, ENDPOINTS.windRecent]) {
+    assert.match(url, /^https:\/\/services\.swpc\.noaa\.gov\/json\/rtsw\/rtsw_wind_1m\.json$/);
+  }
 });
 
 test('parseXray: usa só a banda 0,1–0,8 nm', () => {
