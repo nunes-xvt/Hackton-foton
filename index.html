@@ -337,6 +337,11 @@
   .qeta b{display:block;font-family:var(--display);font-weight:400;font-size:38px;color:var(--amber);margin:6px 0}
   .qeta small{color:var(--mute);font-size:15px}
   @media(max-width:900px){.qgrid,.alertbox{grid-template-columns:1fr}.qeta{border-left:0;padding-left:0}}
+
+  .hero-fig{margin:6px 0 34px}
+  .hero-fig img{display:block;width:100%;height:auto;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .hero-fig figcaption{margin-top:8px;font-size:14px;color:var(--mute)}
+  #kit .prod{grid-template-columns:1fr;max-width:46em}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -517,40 +522,9 @@
   <div class="in">
     <h2>Conheça o <i>Guardião</i> Day Zero</h2>
     <div class="strip"><span>Instalado no quadro de distribuição</span><span>Abre a rede em milésimos de segundo</span><span>Falha segura: se ele falhar, a rede desliga</span><span>Usa o Kp ao vivo do NOAA</span></div>
+    <figure class="hero-fig"><img src="imagens/guardiao-day-zero.png" alt="Guardião Day Zero: caixa de proteção instalada entre a rede e a casa, com display, LEDs, botões de teste e religação e ligação para bateria ou gerador" loading="lazy"><figcaption>Imagem conceitual do Guardião Day Zero.</figcaption></figure>
     <div class="prod">
-      <svg class="prodimg" viewBox="0 0 420 300" role="img" aria-label="Guardião Day Zero no quadro de distribuição">
-        <defs>
-          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a352d"/><stop offset="1" stop-color="#16130f"/></linearGradient>
-          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3322"/><stop offset="1" stop-color="#07170f"/></linearGradient>
-          <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-          <radialGradient id="g4" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".25"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
-        </defs>
-        <ellipse cx="210" cy="150" rx="210" ry="145" fill="url(#g4)"/>
-        <!-- fios -->
-        <path d="M150 0V58" stroke="#8a7d68" stroke-width="7" stroke-linecap="round"/>
-        <path d="M150 232V300" stroke="#8a7d68" stroke-width="7" stroke-linecap="round"/>
-        <path d="M262 150H380" stroke="#7be0a5" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 8"/>
-        <text x="164" y="30" font-family="Arial,sans-serif" font-size="11" letter-spacing="3" fill="#a39a89">REDE</text>
-        <text x="164" y="272" font-family="Arial,sans-serif" font-size="11" letter-spacing="3" fill="#a39a89">CASA</text>
-        <text x="270" y="138" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" fill="#7be0a5">BATERIA / GERADOR</text>
-        <!-- caixa -->
-        <rect x="64" y="58" width="198" height="174" rx="14" fill="url(#g1)" stroke="#42392f" stroke-width="2"/>
-        <rect x="64" y="58" width="198" height="70" rx="14" fill="url(#g3)"/>
-        <rect x="64" y="58" width="198" height="9" rx="4" fill="#ff5a1f"/>
-        <rect x="82" y="80" width="162" height="54" rx="8" fill="#050505" stroke="#2e2a23"/>
-        <rect x="88" y="86" width="150" height="42" rx="5" fill="url(#g2)"/>
-        <text x="100" y="105" font-family="Anton,Impact,sans-serif" font-size="16" fill="#7be0a5">127V  REDE OK</text>
-        <text x="100" y="121" font-family="Arial,sans-serif" font-size="10" letter-spacing="1" fill="#4fae7a">THD 2%  Kp 1</text>
-        <circle cx="104" cy="160" r="7" fill="#6fcf97"/><circle cx="130" cy="160" r="7" fill="#3a2a22"/><circle cx="156" cy="160" r="7" fill="#3a352d"/>
-        <rect x="186" y="150" width="58" height="22" rx="4" fill="#0b0a08" stroke="#2e2a23"/>
-        <path d="M194 161h14M214 161h10" stroke="#8a7d68" stroke-width="3" stroke-linecap="round"/><circle cx="212" cy="161" r="3" fill="#ff5a1f"/>
-        <text x="163" y="204" font-family="Anton,Impact,sans-serif" font-size="20" letter-spacing="5" fill="#a39a89" text-anchor="middle">GUARDIÃO</text>
-        <text x="163" y="221" font-family="Arial,sans-serif" font-size="9" letter-spacing="3" fill="#867c6c" text-anchor="middle">DAY ZERO</text>
-        <circle cx="78" cy="72" r="2.5" fill="#0b0a08"/><circle cx="248" cy="72" r="2.5" fill="#0b0a08"/><circle cx="78" cy="218" r="2.5" fill="#0b0a08"/><circle cx="248" cy="218" r="2.5" fill="#0b0a08"/>
-        <!-- raio bloqueado -->
-        <path d="M356 40l-18 34h14l-10 30 30-42h-16z" fill="#ff5a1f" opacity=".9"/>
-        <path d="M330 118l36 -36M366 118l-36 -36" stroke="#ff3b2f" stroke-width="0" />
-      </svg>
+      
       <div class="prodtxt">
         <p class="ctx" style="margin:0 0 18px">Num apagão, o que mais estraga aparelho não é a falta de luz: é <b>o susto quando ela oscila ou volta</b>. O Guardião fica na entrada da casa, vigia a rede o tempo todo e, se algo sair do normal, <b>desconecta a casa antes que o dano chegue</b>.</p>
         <ul class="feat">
