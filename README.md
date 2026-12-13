@@ -1,22 +1,11 @@
-# Day Zero — SolarShield (Dia Zero — Escudo Solar)
+# Day Zero
 
-Protótipo educacional para hackathon, independente de frameworks. Interface em português, sem dependências de instalação ou chaves de API.
+Site educativo sobre apagão solar (tempestade geomagnética extrema), com dados ao vivo do NOAA SWPC e da NASA DONKI.
 
-## Executar
+- `index.html`: o site (arquivo único; abra no navegador).
+- `gerador-diesel-tinkercad/`: maquete Arduino de um gerador a diesel com chave de transferência.
+- `guardiao-day-zero-tinkercad/`: maquete Arduino do Guardião Day Zero (proteção na entrada da casa) e o prompt para montar no Tinkercad.
 
-Na pasta `solarshield`, use `python -m http.server 8000` (ou `py -m http.server 8000` no Windows), depois acesse `http://localhost:8000`. Também é possível abrir `index.html` diretamente; dependendo do navegador, a consulta externa pode ser bloqueada nesse modo.
-
-## Funcionalidades
-
-- Página inicial responsiva, representação artística do Sol em CSS.
-- Monitoramento do Kp observado por NOAA SWPC: última medição, horário de Brasília, histórico de até 12 registros, atualização a cada 5 minutos e tratamento de falhas.
-- Simulador educativo de continuidade de energia, comunicação, saúde e abastecimento; comparação antes/depois de quatro medidas preventivas.
-- Guia de preparação, explicação das hipóteses e referências.
-
-Não é sistema de alerta operacional. Os índices simulados não são probabilidades, percentuais de serviço, previsão de apagão ou avaliações locais. A cidade escolhida é apenas um rótulo. As medidas e os coeficientes do modelo são ilustrativos. Não se usa Kp observado como entrada automática da simulação.
-
-## Integração segura
-
-O pacote deve entrar na pasta `solarshield/` do repositório compartilhado, sem substituir arquivos existentes. Se já houver pasta com esse nome, revisar conflitos antes de copiar. Verificar a arquitetura atual e integrar a navegação do projeto principal se necessário. Usar uma branch (ramificação) de funcionalidade, não alterar diretamente a `main`. Não versionar credenciais.
-
-O mapa geográfico calibrado, previsão de chegada de eventos solares, NASA DONKI e modo offline completo não fazem parte desta versão.
+Observações:
+- A chave da NASA no código é a `DEMO_KEY` pública, com limite baixo de consultas. Para uso real, gere uma chave gratuita em api.nasa.gov.
+- Produtos, preços e especificações são conceituais, feitos para apresentação.
